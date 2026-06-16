@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>尋味台灣：回鄉飲食筆記</title>
+
+<style>
+body{
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:#f4f0e6;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1,h2{
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e68900;
+}
+
+.choice{
+    display:block;
+    width:250px;
+}
+
+.hidden{
+    display:none;
+}
+
+#status{
+    background:#eee;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.note{
+    background:#ffffcc;
+    padding:10px;
+    margin:5px 0;
+    border-left:5px solid orange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="game">
+
+<h1>尋味台灣：回鄉飲食筆記</h1>
+
+<div id="content">
+
+<p>
+你是一位在都市長大的年輕人。
+最近回到鄉下陪伴阿嬤，
+開始重新認識台灣的飲食文化。
+</p>
+
+<button onclick="startGame()">開始遊戲</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let energy = 10;
+let knowledge = 0;
+let notes = [];
+
+function updateStatus(){
+
+return `
+<div id="status">
+<b>精力值：</b>${energy}/10　
+<b>知識值：</b>${knowledge}
+</div>
+`;
+
+}
+
+function startGame(){
+
+document.getElementById("content").innerHTML = `
+<h2>回到家鄉</h2>
+
+<p>
+火車緩緩進站。
+阿嬤在月台迎接你。
+</p>
+
+<p>
+「既然回來了，
+就陪我認識台灣的味道吧！」
+</p>
+
+<button onclick="showMap()">開始探索</button>
+`;
+
+}
+
+function showMap(){
+
+if(energy<=0){
+goHome();
+return;
+}
+
+document.getElementById("content").innerHTML = `
+${updateStatus()}
+
+<h2>今日行程</h2>
+
+<p>你想去哪裡？</p>
+
+<button class="choice" onclick="market()">傳統市場</button>
+
+<button class="choice" onclick="nightMarket()">廟口夜市</button>
+
+<button class="choice" onclick="oldStreet()">老街</button>
+
+<button class="choice" onclick="harbor()">海鮮港口</button>
+
+<button class="choice" onclick="goHome()">回家休息</button>
+`;
+
+}
+
+function market(){
+
+energy -= 2;
+
+document.getElementById("content").innerHTML = `
+${updateStatus()}
+
+<h2>傳統市場</h2>
+
+<p>
+市場裡充滿叫賣聲。
+新鮮蔬菜整齊排列。
+</p>
+
+<p><b>問題：</b></p>
+
+<p>哪一種是台灣常見葉菜類？</p>
+
+<button onclick="vegAnswer(true)">高麗菜</button>
+
+<button onclick="vegAnswer(false)">馬鈴薯</button>
+
+<button onclick="vegAnswer(false)">南瓜</button>
+`;
+
+}
+
+function vegAnswer(correct){
+
+if(correct){
+knowledge += 10;
+notes.push("高麗菜是台灣常見葉菜類");
+alert("答對！");
+}else{
+alert("答錯！");
+}
+
+showMap();
+}
+
+function nightMarket(){
+
+energy -= 3;
+
+document.getElementById("content").innerHTML = `
+${updateStatus()}
+
+<h2>廟口夜市</h2>
+
+<p>
+夜市香氣四溢。
+許多人排隊購買小吃。
+</p>
+
+<p>蚵仔煎的主要食材是？</p>
+
+<button onclick="nightAnswer(true)">蚵仔</button>
+
+<button onclick="nightAnswer(false)">魚丸</button>
+
+<button onclick="nightAnswer(false)">花枝</button>
+`;
+
+}
+
+function nightAnswer(correct){
+
+if(correct){
+knowledge += 10;
+notes.push("蚵仔煎是台灣代表性夜市小吃");
+alert("答對！");
+}else{
+alert("答錯！");
+}
+
+showMap();
+}
+
+function oldStreet(){
+
+energy -= 2;
+
+document.getElementById("content").innerHTML = `
+${updateStatus()}
+
+<h2>老街</h2>
+
+<p>
+紅磚建築充滿古早味。
+</p>
+
+<p>
+鳳梨酥最常使用哪種水果製作？
+</p>
+
+<button onclick="oldAnswer(true)">鳳梨</button>
+
+<button onclick="oldAnswer(false)">香蕉</button>
+
+<button onclick="oldAnswer(false)">芭樂</button>
+`;
+
+}
+
+function oldAnswer(correct){
+
+if(correct){
+knowledge += 10;
+notes.push("鳳梨酥是台灣著名伴手禮");
+alert("答對！");
+}else{
+alert("答錯！");
+}
+
+showMap();
+}
+
+function harbor(){
+
+energy -= 3;
+
+document.getElementById("content").innerHTML = `
+${updateStatus()}
+
+<h2>海鮮港口</h2>
+
+<p>
+漁船剛返航。
+港邊充滿海味。
+</p>
+
+<p>
+虱目魚最有名產地在哪？
+</p>
+
+<button onclick="harborAnswer(true)">台南</button>
+
+<button onclick="harborAnswer(false)">台北</button>
+
+<button onclick="harborAnswer(false)">新竹</button>
+`;
+
+}
+
+function harborAnswer(correct){
+
+if(correct){
+knowledge += 10;
+notes.push("台南盛產虱目魚");
+alert("答對！");
+}else{
+alert("答錯！");
+}
+
+showMap();
+}
+
+function goHome(){
+
+let noteHtml="";
+
+for(let i=0;i<notes.length;i++){
+noteHtml += `<div class="note">• ${notes[i]}</div>`;
+}
+
+let ending="";
+
+if(knowledge>=40){
+
+ending="🏆 飲食文化達人";
+
+}else if(knowledge>=20){
+
+ending="😊 在地文化愛好者";
+
+}else{
+
+ending="🌱 文化探索新手";
+
+}
+
+document.getElementById("content").innerHTML = `
+<h2>回家休息</h2>
+
+<p>
+忙碌一天後，
+你開始整理今天學到的內容。
+</p>
+
+<h3>子彈筆記</h3>
+
+${noteHtml || "今天沒有筆記"}
+
+<hr>
+
+<h3>最終知識值：${knowledge}</h3>
+
+<h2>${ending}</h2> 
+
+<button onclick="restart()">重新開始</button>
+`;
+
+}
+
+function restart(){
+
+energy = 10;
+knowledge = 0;
+notes = [];
+
+startGame();
+
+}
+
+</script>
+
+</body>
+</html> 
